@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Data Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <h1>Smart Data Analyzer</h1>
+    </header>
+
+
+    <!-- ================= KPI SECTION ================= -->
+    <section class="kpi-section">
+        <div class="kpi-card">
+            <h3>{{ profile.shape[0] }}</h3>
+            <p>Total Rows</p>
+        </div>
+
+        <div class="kpi-card">
+            <h3>{{ profile.shape[1] }}</h3>
+            <p>Total Columns</p>
+        </div>
+
+        <div class="kpi-card quality">
+            <h3>{{ quality_score }}/100</h3>
+            <p>Data Quality Score</p>
+        </div>
+    </section>
+
+
+    <!-- ================= EXECUTIVE SUMMARY ================= -->
+    <section class="card">
+        <h2>Executive Summary</h2>
+        <p>{{ executive_summary }}</p>
+    </section>
+
+
+    <!-- ================= DATA PREVIEW ================= -->
+    <section class="card">
+        <h2>Dataset Preview</h2>
+        <div class="table-container">
+            {{ preview_table|safe }}
+        </div>
+    </section>
+
+
+    <!-- ================= VALIDATION ================= -->
+    <section class="card">
+        <h2>Validation Overview</h2>
+
+        <p><strong>Original Duplicate Rows:</strong>
+            {{ raw_validation.duplicate_rows }}
+        </p>
+
+        <p><strong>Duplicate Rows (After Cleaning):</strong>
+            {{ cleaned_validation.duplicate_rows }}
+        </p>
+
+        <p><strong>Total Missing Values (Original):</strong>
+            {{ raw_validation.total_missing }}
+        </p>
+
+        <p><strong>Missing Percentage (Original):</strong>
+            {{ raw_validation.missing_percent }}%
+        </p>
+    </section>
+
+
+    <!-- ================= DATA CLEANING REPORT ================= -->
+    <section class="card">
+        <h2>Data Cleaning Report</h2>
+
+        <p><strong>Duplicates Removed:</strong>
+            {{ cleaning_log.duplicates_removed }}
+        </p>
+
+        <p><strong>Missing Values Filled:</strong>
+            {{ cleaning_log.missing_filled }}
+        </p>
+
+        <p><strong>Invalid Gender Corrected:</strong>
+            {{ cleaning_log.invalid_gender_fixed }}
+        </p>
+    </section>
+
+
+    <!-- ================= EDA SECTION ================= -->
+    <section class="card">
+        <h2>Exploratory Data Analysis</h2>
+
+        <div class="chart-grid">
+            {% for chart in charts %}
+                <div class="chart-box">
+                    {{ chart|safe }}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+
+    <!-- ================= INSIGHTS ================= -->
+    <section class="card">
+        <h2>Key Insights</h2>
+
+        {% for insight in insights %}
+            <div class="insight">
+                {{ insight }}
+            </div>
+        {% endfor %}
+    </section>
+
+
+    <!-- ================= ACTION BUTTONS ================= -->
+    <section class="card center">
+        <a class="btn primary" href="/download/{{ cleaned_file }}">
+            Download Cleaned Data
+        </a>
+
+        <a class="btn secondary" href="/static/{{ report_path }}">
+            Download Report
+        </a>
+    </section>
+
+</div>
+
+</body>
+</html>

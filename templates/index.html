@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Data Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script>
+        function showLoader() {
+            document.getElementById("loader").style.display = "flex";
+        }
+    </script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>🚀 Smart Data Analyzer</h1>
+        <p>Upload your dataset and get instant insights</p>
+    </div>
+
+    <div class="card">
+        <form action="/analyze" method="post" enctype="multipart/form-data" onsubmit="showLoader()">
+            <input type="file" name="file" required>
+            <button class="btn primary" type="submit">Analyze Dataset</button>
+        </form>
+    </div>
+
+</div>
+
+<div id="loader" class="loader-overlay">
+    <div class="loader"></div>
+    <p>Analyzing your data...</p>
+</div>
+
+</body>
+</html>
